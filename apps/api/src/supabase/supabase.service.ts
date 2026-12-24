@@ -10,10 +10,12 @@ export class SupabaseService {
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!url || !serviceKey) {
-      throw new Error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in environment');
+      throw new Error(
+        'Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in environment',
+      );
     }
 
-    this.client = createClient(url, serviceKey, {
+    this.client = createClient<any, 'public'>(url, serviceKey, {
       auth: {
         persistSession: false,
         autoRefreshToken: false,
@@ -21,7 +23,7 @@ export class SupabaseService {
     });
   }
 
-  getClient(): SupabaseClient {
+  getClient() {
     return this.client;
   }
 }

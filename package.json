@@ -1,11 +1,25 @@
 {
-	"name": "circuit-minds",
-	"private": true,
-	"version": "0.0.1",
-	"packageManager": "pnpm@10.30.3",
-	"scripts": {
-	"dev:web": "pnpm -C apps/web dev",
-	"dev:app": "pnpm -C apps/app dev -- -p 3001",
-	"dev:api": "pnpm -C apps/api start:dev"
-		 }
+  "name": "circuit-minds",
+  "private": true,
+  "version": "0.0.1",
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "dev:web": "pnpm -C apps/web dev",
+    "dev:app": "pnpm -C apps/app dev",
+    "dev:api": "pnpm -C apps/api start:dev",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -C apps/api test --runInBand && pnpm -C apps/api test:e2e --runInBand",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "build": "pnpm -r build",
+    "db:start": "supabase start -x postgres-meta,imgproxy,mailpit,supavisor",
+    "db:stop": "supabase stop",
+    "db:seed": "node scripts/seed.mjs",
+    "test:browser": "playwright test",
+    "db:configure": "supabase status --output-format json | node scripts/configure-local.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "supabase": "3.8.0"
+  }
 }

@@ -1,10 +1,9 @@
-import Link from 'next/link';
 import Image from 'next/image';
 
 function AcademyLogo() {
   return (
     <div className="flex items-center gap-3">
-      <img
+      <Image width={96} height={96} unoptimized
         src="/circuit-minds-logo.png"
         alt="Circuit Minds logo"
         className="h-24 w-24 object-contain drop-shadow-[0_0_18px_rgba(34,211,238,0.22)]"

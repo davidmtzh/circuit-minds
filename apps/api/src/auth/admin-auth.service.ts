@@ -2,8 +2,8 @@ import {
   ForbiddenException,
   Injectable,
   UnauthorizedException,
-} from '@nestjs/common'
-import { SupabaseService } from '../supabase/supabase.service'
+} from '@nestjs/common';
+import { SupabaseService } from '../supabase/supabase.service';
 
 @Injectable()
 export class AdminAuthService {
@@ -11,35 +11,37 @@ export class AdminAuthService {
 
   async requireAdmin(authHeader?: string) {
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      throw new UnauthorizedException('Missing or invalid Authorization header')
+      throw new UnauthorizedException(
+        'Missing or invalid Authorization header',
+      );
     }
 
-    const token = authHeader.replace('Bearer ', '').trim()
-    const client = this.supabase.getClient()
+    const token = authHeader.replace('Bearer ', '').trim();
+    const client = this.supabase.getClient();
 
     const {
       data: { user },
       error: userError,
-    } = await client.auth.getUser(token)
+    } = await client.auth.getUser(token);
 
     if (userError || !user) {
-      throw new UnauthorizedException('Invalid or expired token')
+      throw new UnauthorizedException('Invalid or expired token');
     }
 
     const { data: profile, error: profileError } = await client
       .from('profiles')
       .select('role')
       .eq('id', user.id)
-      .single()
+      .single();
 
     if (profileError || !profile) {
-      throw new UnauthorizedException('Profile not found')
+      throw new UnauthorizedException('Profile not found');
     }
 
     if (profile.role !== 'admin') {
-      throw new ForbiddenException('Admin access required')
+      throw new ForbiddenException('Admin access required');
     }
 
-    return user
+    return user;
   }
 }

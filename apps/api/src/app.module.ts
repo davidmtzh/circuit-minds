@@ -10,11 +10,14 @@ import { StudentsController } from './students/students.controller';
 import { AdminAuthService } from './auth/admin-auth.service';
 
 @Module({
-  imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
-    SupabaseModule,
+  imports: [ConfigModule.forRoot({ isGlobal: true }), SupabaseModule],
+  controllers: [
+    AppController,
+    CoursesController,
+    SessionsController,
+    EnrollmentsController,
+    StudentsController,
   ],
-  controllers: [AppController, CoursesController, SessionsController, EnrollmentsController,StudentsController,],
   providers: [AdminAuthService, AppService],
 })
 export class AppModule {}

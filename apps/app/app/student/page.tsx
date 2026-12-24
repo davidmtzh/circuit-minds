@@ -16,7 +16,7 @@ type ClassSessionRow = {
   starts_at: string
   ends_at: string
   max_students: number
-  courses: CourseRow[] | null
+  courses: CourseRow | null
 }
 
 type EnrollmentRow = {
@@ -24,7 +24,7 @@ type EnrollmentRow = {
   session_id: number
   student_id: string
   created_at: string
-  class_sessions: ClassSessionRow[] | null
+  class_sessions: ClassSessionRow | null
 }
 
 export default async function StudentPage() {
@@ -74,6 +74,7 @@ export default async function StudentPage() {
     `)
     .eq('student_id', user.id)
     .order('created_at', { ascending: false })
+    .overrideTypes<EnrollmentRow[], { merge: false }>()
 
   return (
     <main className="min-h-screen p-8">
@@ -110,9 +111,9 @@ export default async function StudentPage() {
 
             {!enrollmentsError && enrollments && enrollments.length > 0 && (
               <div className="space-y-4">
-                {(enrollments as EnrollmentRow[]).map((enrollment) => {
-                  const session = enrollment.class_sessions?.[0] ?? null
-                  const course = session?.courses?.[0] ?? null
+                {enrollments.map((enrollment) => {
+                  const session = enrollment.class_sessions ?? null
+                  const course = session?.courses ?? null
 
                   return (
                     <div key={enrollment.id} className="rounded-xl border p-4">

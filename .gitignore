@@ -36,3 +36,7 @@ next-env.d.ts
 supabase/.temp/
 
 *:Zone.Identifier
+
+/test-results/
+/playwright-report/
+/supabase/.branches/

@@ -1,0 +1,32 @@
+project_id = "circuit-minds-dev"
+
+[api]
+port = 55321
+schemas = ["public"]
+
+[db]
+port = 55322
+shadow_port = 55320
+major_version = 17
+
+[studio]
+enabled = false
+[local_smtp]
+enabled = false
+[analytics]
+enabled = false
+[realtime]
+enabled = false
+[storage]
+enabled = false
+[edge_runtime]
+enabled = false
+
+[auth]
+site_url = "http://localhost:3001"
+enable_signup = false
+[auth.email]
+enabled = true
+enable_confirmations = false
+[auth.rate_limit]
+token_verifications = 100

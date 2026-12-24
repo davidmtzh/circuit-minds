@@ -2,6 +2,10 @@
 
 Circuit Minds is a full-stack STEM education platform built as a monorepo. It includes a public marketing website, an authenticated portal for students and admins, and a backend API for protected business logic such as student creation, session management, and enrollments.
 
+## Local development
+
+See the [setup and verification guide](docs/local-development.md) and [engineering journal](docs/engineering-journal/01-baseline.md). Use synthetic data only.
+
 ## Live Links
 
 - Public Website: https://circuit-minds-web.vercel.app/

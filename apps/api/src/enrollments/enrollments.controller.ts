@@ -11,6 +11,18 @@ import {
 import { SupabaseService } from '../supabase/supabase.service';
 import { AdminAuthService } from '../auth/admin-auth.service';
 
+type EnrollmentRow = {
+  id: number;
+  session_id: number;
+  student_id: string;
+  created_at: string;
+  profiles: { full_name: string | null; email: string | null } | null;
+  class_sessions: {
+    starts_at: string;
+    courses: { title: string } | null;
+  } | null;
+};
+
 @Controller('enrollments')
 export class EnrollmentsController {
   constructor(
@@ -30,7 +42,8 @@ export class EnrollmentsController {
 
     let q = client
       .from('enrollments')
-      .select(`
+      .select(
+        `
         id,
         session_id,
         student_id,
@@ -49,23 +62,26 @@ export class EnrollmentsController {
             title
           )
         )
-      `)
+      `,
+      )
       .order('created_at', { ascending: true });
 
     if (sessionId) q = q.eq('session_id', Number(sessionId));
     if (studentId) q = q.eq('student_id', studentId);
 
-    const { data, error } = await q;
+    const { data, error } = await q.overrideTypes<
+      EnrollmentRow[],
+      { merge: false }
+    >();
 
     if (error) return { ok: false, error: error.message };
 
-    const formatted = (data ?? []).map((row: any) => {
+    const formatted = (data ?? []).map((row) => {
       const student =
-        row.profiles?.full_name ||
-        row.profiles?.email ||
-        'Unknown student';
+        row.profiles?.full_name || row.profiles?.email || 'Unknown student';
 
-      const courseTitle = row.class_sessions?.courses?.title || 'Unknown course';
+      const courseTitle =
+        row.class_sessions?.courses?.title || 'Unknown course';
       const startTime = row.class_sessions?.starts_at || '';
 
       return {
@@ -89,8 +105,10 @@ export class EnrollmentsController {
   ) {
     await this.adminAuth.requireAdmin(authorization);
 
-    if (!body?.session_id) return { ok: false, error: 'session_id is required' };
-    if (!body?.student_id) return { ok: false, error: 'student_id is required (uuid)' };
+    if (!body?.session_id)
+      return { ok: false, error: 'session_id is required' };
+    if (!body?.student_id)
+      return { ok: false, error: 'student_id is required (uuid)' };
 
     const client = this.supabase.getClient();
     const { data, error } = await client

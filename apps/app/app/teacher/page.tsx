@@ -15,7 +15,7 @@ type TeacherSessionRow = {
   ends_at: string
   max_students: number
   teacher_id: string | null
-  courses: TeacherCourseRow[] | null
+  courses: TeacherCourseRow | null
 }
 
 export const dynamic = 'force-dynamic'
@@ -62,6 +62,7 @@ export default async function TeacherPage() {
     `)
     .eq('teacher_id', user.id)
     .order('starts_at', { ascending: true })
+    .overrideTypes<TeacherSessionRow[], { merge: false }>()
 
   return (
     <main className="min-h-screen p-8">
@@ -97,8 +98,8 @@ export default async function TeacherPage() {
 
             {!sessionsError && sessions && sessions.length > 0 && (
       <div className="space-y-4">
-        {(sessions as TeacherSessionRow[]).map((session) => {
-          const course = session.courses?.[0] ?? null
+        {sessions.map((session) => {
+          const course = session.courses ?? null
 
           return (
             <div key={session.id} className="rounded-xl border p-4">

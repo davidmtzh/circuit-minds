@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
 type Student = {
@@ -41,7 +41,7 @@ export default function AdminStudentsPage() {
     };
   }
 
-  async function fetchStudents() {
+  const fetchStudents = useCallback(async () => {
     if (!baseUrl) return;
 
     const headers = await getAuthHeaders();
@@ -53,7 +53,7 @@ export default function AdminStudentsPage() {
     }
 
     setStudents(json.data ?? []);
-  }
+  }, [baseUrl]);
 
   useEffect(() => {
     async function loadData() {
@@ -72,7 +72,7 @@ export default function AdminStudentsPage() {
     }
 
     loadData();
-  }, [baseUrl]);
+  }, [baseUrl, fetchStudents]);
 
   async function handleCreateStudent(e: React.FormEvent) {
     e.preventDefault();

@@ -24,7 +24,9 @@ export class AppController {
     return {
       ok: !error,
       error: error?.message ?? null,
-      hint: error ? 'If this says "relation courses does not exist", create tables next.' : null,
+      hint: error
+        ? 'If this says "relation courses does not exist", create tables next.'
+        : null,
       sample: data ?? null,
     };
   }

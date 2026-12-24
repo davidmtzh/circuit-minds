@@ -54,14 +54,18 @@ export class StudentsController {
 
     const client = this.supabase.getClient();
 
-    const { data: authData, error: authError } = await client.auth.admin.createUser({
-      email: body.email,
-      password: body.password,
-      email_confirm: true,
-    });
+    const { data: authData, error: authError } =
+      await client.auth.admin.createUser({
+        email: body.email,
+        password: body.password,
+        email_confirm: true,
+      });
 
     if (authError || !authData.user) {
-      return { ok: false, error: authError?.message || 'Failed to create auth user' };
+      return {
+        ok: false,
+        error: authError?.message || 'Failed to create auth user',
+      };
     }
 
     const user = authData.user;
